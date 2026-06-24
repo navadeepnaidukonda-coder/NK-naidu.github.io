@@ -1,0 +1,316 @@
+/* Core Styling & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Panel Management */
+.panel {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+}
+.panel.active {
+    display: block;
+}
+
+/* ==========================================
+   SECTION 1: CYBERPUNK START PAGE
+   ========================================== */
+#landing-page {
+    /* Using a cyberpunk dark background with a matrix/neon aesthetic overlay */
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(15, 5, 25, 0.95)), 
+                url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cyber-container {
+    text-align: center;
+    padding: 40px;
+    border: 2px solid #00ffcc;
+    background: rgba(5, 5, 10, 0.85);
+    box-shadow: 0 0 25px #00ffcc, inset 0 0 15px rgba(0, 255, 204, 0.3);
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.skull-logo {
+    font-size: 80px;
+    color: #ff007f;
+    text-shadow: 0 0 20px #ff007f, 0 0 40px #ff007f;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite alternate;
+}
+
+h1 {
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    color: #00ffcc;
+    text-shadow: 0 0 10px #00ffcc;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #ff007f;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 40px;
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: transparent;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.btn-guest {
+    border-color: #00ffcc;
+    color: #00ffcc;
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+}
+.btn-guest:hover {
+    background: #00ffcc;
+    color: #000;
+    box-shadow: 0 0 20px #00ffcc;
+}
+
+.btn-owner {
+    border-color: #ff007f;
+    color: #ff007f;
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+}
+.btn-owner:hover {
+    background: #ff007f;
+    color: #000;
+    box-shadow: 0 0 20px #ff007f;
+}
+
+/* ==========================================
+   SECTION 2: BLACK DASHBOARD
+   ========================================== */
+#dashboard-page {
+    background-color: #000000; /* Pure black background after opening */
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+header h2 {
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+#user-role-display {
+    color: #00ffcc;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-cancel {
+    border-color: #555;
+    color: #ccc;
+}
+.btn-cancel:hover {
+    background: #333;
+    color: #fff;
+}
+
+/* Layout Content */
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .dashboard-content {
+        grid-template-columns: 350px 1fr;
+    }
+}
+
+/* Upload & Vault Cards */
+.upload-zone, .vault-zone {
+    background: #0a0a0a;
+    border: 1px solid #1a1a1a;
+    padding: 25px;
+    border-radius: 6px;
+}
+
+h3 {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+    color: #fff;
+}
+
+.restriction-notice {
+    color: #ff3333;
+    background: rgba(255, 51, 51, 0.05);
+    border: 1px dashed #ff3333;
+    padding: 20px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+#file-uploader {
+    width: 100%;
+    padding: 20px;
+    border: 2px dashed #333;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+/* File Grid & Cards */
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.empty-msg {
+    color: #666;
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.file-card {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 4px;
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.file-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: #00ffcc;
+}
+
+.file-name {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.card-actions a, .card-actions button {
+    flex: 1;
+    padding: 8px;
+    font-size: 0.8rem;
+    background: #222;
+    border: 1px solid #333;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.card-actions a:hover { background: #00ffcc; color: #000; }
+.card-actions button.wa-btn:hover { background: #25D366; color: #fff; border-color: #25D366; }
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: #0d0d0d;
+    border: 1px solid #ff007f;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-content h3 { border: none; margin-bottom: 15px; font-size: 1.1rem;}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    background: #000;
+    border: 1px solid #333;
+    color: #00ffcc;
+    font-size: 1.2rem;
+    text-align: center;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.error-text {
+    color: #ff3333;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    height: 18px;
+}
+
+.modal-btns {
+    display: flex;
+    gap: 10px;
+}
+.modal-btns .btn { flex: 1; padding: 10px; font-size: 0.9rem; }
+.btn-submit { background: #ff007f; color: #000; }
+.btn-submit:hover { box-shadow: 0 0 15px #ff007f; }
+
+/* Animations */
+@keyframes pulse {
+    from { transform: scale(1); text-shadow: 0 0 20px #ff007f; }
+    to { transform: scale(1.03); text-shadow: 0 0 30px #ff007f, 0 0 10px #00ffcc; }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Digital Crypt</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Share/WhatsApp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- SECTION 1: STARTING LANDING PAGE (Cyberpunk Theme) -->
+    <div id="landing-page" class="panel active">
+        <div class="cyber-container">
+            <!-- You can replace this placeholder with an actual skull image URL -->
+            <div class="skull-logo">
+                <i class="fa-solid fa-skull-crossbones"></i>
+            </div>
+            <h1>THE DIGITAL CRYPT</h1>
+            <p class="subtitle">SECURE FILE ACCESS SYSTEM</p>
+            
+            <div class="btn-group">
+                <button class="btn btn-guest" onclick="enterAsGuest()">GUEST ACCESS</button>
+                <button class="btn btn-owner" onclick="showPasswordModal()">OWNER LOGIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PASSWORD MODAL (PIN Entry) -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <h3>ENTER 4-DIGIT ACCESS KEY</h3>
+            <input type="password" id="pin-input" maxlength="4" placeholder="••••">
+            <p id="error-msg" class="error-text"></p>
+            <div class="modal-btns">
+                <button class="btn btn-submit" onclick="verifyOwnerPin()">SUBMIT</button>
+                <button class="btn btn-cancel" onclick="closePasswordModal()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: MAIN DASHBOARD (Pure Black Background) -->
+    <div id="dashboard-page" class="panel">
+        <header>
+            <h2>THE DIGITAL CRYPT // <span id="user-role-display">GUEST</span></h2>
+            <div class="header-actions">
+                <button id="change-pin-btn" class="btn btn-owner" style="display: none;" onclick="showChangePinModal()">CHANGE PIN</button>
+                <button class="btn btn-cancel" onclick="logout()">LOGOUT</button>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Upload Section (Locked for Guests) -->
+            <section class="upload-zone" id="upload-zone">
+                <h3><i class="fa-solid fa-cloud-arrow-up"></i> UPLOAD FILES</h3>
+                <div id="upload-restriction-msg" class="restriction-notice">
+                    <i class="fa-solid fa-lock"></i> Only the Owner has access to upload files.
+                </div>
+                <div id="upload-controls" style="display: none;">
+                    <input type="file" id="file-uploader" multiple onchange="handleFileUpload(event)">
+                    <p>Select PDF, DOC, Images, or other files to add to the crypt.</p>
+                </div>
+            </section>
+
+            <!-- Shared Files Vault -->
+            <section class="vault-zone">
+                <h3><i class="fa-solid fa-vault"></i> AVAILABLE FILES</h3>
+                <div class="file-grid" id="file-grid">
+                    <!-- Dynamic files will appear here via JavaScript -->
+                    <p class="empty-msg">No files uploaded yet.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- CHANGE PIN MODAL -->
+    <div id="change-pin-modal" class="modal">
+        <div class="modal-content">
+            <h3>CHANGE 4-DIGIT PIN</h3>
+            <input type="password" id="old-pin-input" maxlength="4" placeholder="Current PIN">
+            <input type="password" id="new-pin-input" maxlength="4" placeholder="New PIN">
+            <p id="change-error-msg" class="error-text"></p>
+            <div class="modal-btns">
+                <button class="btn btn-submit" onclick="submitNewPin()">UPDATE PIN</button>
+                <button class="btn btn-cancel" onclick="closeChangePinModal()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
